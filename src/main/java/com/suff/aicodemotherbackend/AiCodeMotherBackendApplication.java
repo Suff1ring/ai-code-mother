@@ -1,0 +1,18 @@
+package com.suff.aicodemotherbackend;
+
+import dev.langchain4j.community.store.embedding.redis.spring.RedisEmbeddingStoreAutoConfiguration;
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.EnableAspectJAutoProxy;
+
+@EnableAspectJAutoProxy(exposeProxy = true) // 开启AOP
+@SpringBootApplication(exclude = {RedisEmbeddingStoreAutoConfiguration.class})
+@MapperScan("com.suff.aicodemotherbackend.mapper")
+public class AiCodeMotherBackendApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(AiCodeMotherBackendApplication.class, args);
+    }
+
+}
